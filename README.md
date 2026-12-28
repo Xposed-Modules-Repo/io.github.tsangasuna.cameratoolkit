@@ -38,9 +38,18 @@
 
 > 从旧包名 `com.tsang.cameratoolkit` 迁移：新包名是独立应用，需要卸载旧版模块、在 LSPosed 中启用新模块并重新勾选作用域；滑块质量需要重新设置（默认 90）。
 
+## 诊断日志
+
+每次相机/相册进程启动时，模块会记录每个 hook 是 `OK` 还是 `FAIL <异常原因>`，并写入状态文件（相册进程单独一个文件，不会覆盖相机进程）：
+
+- 相机进程：`/storage/emulated/0/Android/data/io.github.tsangasuna.cameratoolkit/files/hook_status.txt`
+- 相册进程：`/storage/emulated/0/Android/data/io.github.tsangasuna.cameratoolkit/files/hook_status_gallery.txt`
+
+内容包含时间、设备/系统、模块与相机版本、各 hook 状态（如 `hdrDefaultHook=OK`、`jpegQualityHook=OK`、`dataManager.g=FAIL java.lang.NoSuchMethodError: ...`、`resumeGuard=OK on j6.y`）、`enforceHdrOff` 与启动强制结果，以及 HDR 读写守卫触发计数（`hdrWriteGuards` / `hdrReadGuards`）。同时会在 LSPosed 日志里以 `[CameraToolkit]` 标签打印一次汇总。状态文件在每次相机 `onResume` 时刷新。
+
 ## 兼容性 / 已知限制
 
-- 仅适配 ColorOS 16 相机 6.020.951（OnePlus Ace 5）；类名/方法找不到时 hook 会静默失败并写 LSPosed 日志（`[CameraToolkit]`），不影响相机正常使用。
+- 仅适配 ColorOS 16 相机 6.020.951（OnePlus Ace 5）；类名/方法找不到时该 hook 会记录 `FAIL` 原因并跳过，不影响相机正常使用（看上面的诊断日志）。
 - 与 OPCameraPro 4.0.04 共存测试过：照片板块「拍照与画质」10 项逐项开启正常，其余照片分类抽测正常；「哈苏界面与水印」在更新后的相机上不再崩溃，但只会把相机 UI 换成哈苏主题，不会套哈苏水印、相册水印列表也没有哈苏分组（模块里的相册 vendor tag hook 尚未解决该问题，属于实验性代码）。
 - 图片质量只作用于静态照片（JPEG/HEIF），不压缩实况内嵌视频和普通视频。
 
@@ -68,6 +77,6 @@ bash scripts/build.sh
 
 本模块已按 [Xposed-Modules-Repo](https://github.com/Xposed-Modules-Repo) 要求使用 `io.github.tsangasuna.cameratoolkit` 包名提交，仓库地址：https://github.com/Xposed-Modules-Repo/io.github.tsangasuna.cameratoolkit
 
-- 首次发布：`2-1.1`（versionCode 2 / versionName 1.1）
+- 首次发布：`2-1.1`（versionCode 2 / versionName 1.1）；当前发布：`3-1.2`（versionCode 3 / versionName 1.2，新增 hook 诊断日志与状态文件）
 - 在仓库描述设置完成后的 3 个工作日内会出现在 LSPosed 管理器「仓库」中，届时可直接搜索「ColorOS 相机工具箱」安装/更新。
 - 本仓库（源码）与模块仓库（仅 README/SUMMARY/Release APK，不放源码）保持同步更新。
