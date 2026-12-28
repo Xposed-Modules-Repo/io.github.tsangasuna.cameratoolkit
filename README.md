@@ -66,4 +66,8 @@ bash scripts/build.sh
 
 ## LSPosed 模块仓库
 
-本模块按 [Xposed-Modules-Repo](https://github.com/Xposed-Modules-Repo) 要求使用 `io.github.tsangasuna.cameratoolkit` 包名提交；上架后可在 LSPosed 管理器「仓库」中直接搜索「ColorOS 相机工具箱」安装。
+本模块已按 [Xposed-Modules-Repo](https://github.com/Xposed-Modules-Repo) 要求使用 `io.github.tsangasuna.cameratoolkit` 包名提交，仓库地址：https://github.com/Xposed-Modules-Repo/io.github.tsangasuna.cameratoolkit
+
+- 首次发布：`2-1.1`（versionCode 2 / versionName 1.1）
+- 在仓库描述设置完成后的 3 个工作日内会出现在 LSPosed 管理器「仓库」中，届时可直接搜索「ColorOS 相机工具箱」安装/更新。
+- 本仓库（源码）与模块仓库（仅 README/SUMMARY/Release APK，不放源码）保持同步更新。
